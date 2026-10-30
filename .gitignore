@@ -144,4 +144,7 @@ vite.config.ts.timestamp-*
 .env
 dist
 
+# Uploaded files
+uploads/
+
 /src/generated/prisma

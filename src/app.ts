@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import path from "node:path";
 import { env } from "./config/env.js";
 import routes from "./routes/index.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
@@ -22,6 +23,8 @@ export function createApp() {
     }),
   );
   app.use(express.json({ limit: "1mb" }));
+
+  app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
   app.get("/api/health", (_req, res) => {
     res.json({
