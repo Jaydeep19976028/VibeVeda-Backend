@@ -46,6 +46,7 @@ const imageSchema = z.object({
 
 const productBody = {
   name: z.string().trim().min(1, "Product name is required").max(160),
+  description: z.string().trim().max(5000).optional().nullable(),
   price: z.coerce
     .number({ message: "Price must be a number" })
     .positive("Price must be greater than zero")

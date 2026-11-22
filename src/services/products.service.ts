@@ -45,6 +45,7 @@ function serialize(product: ProductWithRelations): ProductDto {
     id: product.id,
     categoryId: product.categoryId,
     name: product.name,
+    description: product.description,
     price: Number(product.price),
     stock: product.stock,
     sold: product.sold,
@@ -142,6 +143,7 @@ export async function createProduct(input: ProductCreateInput): Promise<ProductD
       id,
       categoryId: input.categoryId,
       name: input.name,
+      description: input.description ?? null,
       price: input.price,
       stock: input.stock,
       sold: input.sold,
@@ -193,6 +195,7 @@ export async function updateProduct(
       where: { id },
       data: {
         ...(scalar.name !== undefined ? { name: scalar.name } : {}),
+        ...(scalar.description !== undefined ? { description: scalar.description } : {}),
         ...(scalar.price !== undefined ? { price: scalar.price } : {}),
         ...(scalar.stock !== undefined ? { stock: scalar.stock } : {}),
         ...(scalar.sold !== undefined ? { sold: scalar.sold } : {}),
