@@ -29,6 +29,48 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required").max(200),
 });
 
+const profilePhoneSchema = z
+  .string()
+  .trim()
+  .max(30, "Phone number must be 30 characters or fewer")
+  .regex(/^[+0-9()\-\s.]*$/, "Phone number contains invalid characters")
+  .optional()
+  .or(z.literal("").transform(() => undefined));
+
+export const profileUpdateSchema = z
+  .object({
+    name: z.string().trim().min(1, "Full name is required").max(120).optional(),
+    phone: profilePhoneSchema,
+    description: z.string().trim().max(2000).nullable().optional(),
+    profileImage: z
+      .string()
+      .trim()
+      .max(500, "Profile image URL must be 500 characters or fewer")
+      .nullable()
+      .optional()
+      .or(z.literal("").transform(() => null)),
+    jobTitle: z.string().trim().max(80).nullable().optional(),
+    department: z.string().trim().max(80).nullable().optional(),
+    location: z.string().trim().max(120).nullable().optional(),
+  })
+  .refine((value) => Object.keys(value).length > 0, {
+    message: "Provide at least one field to update",
+  });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required").max(200),
+    newPassword: z
+      .string()
+      .min(8, "New password must be at least 8 characters")
+      .max(200),
+    confirmPassword: z.string().min(1, "Confirm password is required").max(200),
+  })
+  .refine((value) => value.newPassword === value.confirmPassword, {
+    message: "New password and confirm password do not match",
+    path: ["confirmPassword"],
+  });
+
 export const productStatusSchema = z.enum(["active", "inactive"]);
 export const categoryStatusSchema = z.enum(["active", "inactive"]);
 export const enquiryStatusSchema = z.enum(["pending", "in_progress", "resolved"]);

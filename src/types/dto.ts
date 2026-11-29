@@ -1,13 +1,33 @@
-export type AdminDto = {
+export type AdminProfileDto = {
   id: string;
   name: string;
   email: string;
+  phone: string | null;
+  /** Maps to admin_users.bio */
+  description: string | null;
+  profileImage: string | null;
+  jobTitle: string | null;
+  department: string | null;
+  location: string | null;
   role: string;
+  lastLoginAt: Date | null;
+  passwordChangedAt: Date | null;
+  twoFactorEnabled: boolean;
+  emailAlerts: boolean;
+  weeklyDigest: boolean;
+  lowStockAlerts: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export type AuthResult = {
   token: string;
-  admin: AdminDto;
+  admin: AdminProfileDto;
+};
+
+export type ChangePasswordResult = {
+  message: string;
+  passwordChangedAt: Date;
 };
 
 export type CategorySummaryDto = {

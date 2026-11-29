@@ -135,9 +135,11 @@ async function seedAdmin(): Promise<void> {
       name: "Dr. Aruna V.",
       passwordHash: await hashPassword(ADMIN_PASSWORD),
       role: "Superadmin",
+      phone: "+91 80 4920 1800",
       jobTitle: "Lead Chemist",
       department: "Ayurvedic R&D",
       location: "Bengaluru",
+      bio: "Oversees Ayurvedic formulation trials, batch QC and Vedic traceability for the VIBEVEDA apothecary.",
     },
   });
   console.log(`Created admin: ${ADMIN_EMAIL}`);

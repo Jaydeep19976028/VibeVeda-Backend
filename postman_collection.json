@@ -95,6 +95,69 @@
           }
         },
         {
+          "name": "PUT Update my profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update profile 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('has full profile fields', () => {",
+                  "  pm.expect(d).to.have.property('phone');",
+                  "  pm.expect(d).to.have.property('description');",
+                  "  pm.expect(d).to.have.property('profileImage');",
+                  "  pm.expect(d.email).to.eql('admin@vibeveda.com');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+91 8049201800\",\n  \"description\": \"Updated from Postman {{$timestamp}}\",\n  \"profileImage\": \"/assets/images/mogra-dhoop.png\",\n  \"jobTitle\": \"Lead Chemist\",\n  \"department\": \"Ayurvedic R&D\",\n  \"location\": \"Bengaluru\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "POST Change password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Change password 200 or 400', () => pm.expect([200, 400]).to.include(pm.response.code));",
+                  "const body = pm.response.json();",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test('returns passwordChangedAt', () => pm.expect(body.data.passwordChangedAt).to.be.a('string'));",
+                  "} else {",
+                  "  pm.test('explains the failure', () => pm.expect(body.message).to.be.a('string'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"admin123\",\n  \"newPassword\": \"admin123\",\n  \"confirmPassword\": \"admin123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/change-password", "host": ["{{baseUrl}}"], "path": ["auth", "change-password"] }
+          }
+        },
+        {
           "name": "POST Logout",
           "event": [
             {
